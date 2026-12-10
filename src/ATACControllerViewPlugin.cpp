@@ -97,6 +97,7 @@ QVariantMap ATACControllerViewPlugin::toVariantMap() const
 
 ATACControllerViewPluginFactory::ATACControllerViewPluginFactory()
 {
+    setIconByName("chart-bar");
     getPluginMetadata().setDescription("ATACController view plugin");
     getPluginMetadata().setSummary("This ATACController shows how to implement a basic view plugin in ManiVault Studio.");
     getPluginMetadata().setCopyrightHolder({ "BioVault (Biomedical Visual Analytics Unit LUMC - TU Delft)" });

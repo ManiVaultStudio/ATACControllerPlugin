@@ -1,4 +1,5 @@
 #include "SettingsAction.h"
+#include "QtTooltipKit.h"
 
 #include <iostream>
 #include <set>
@@ -30,9 +31,15 @@ SettingsAction::SettingsAction(ATACControllerViewPlugin& ATACControllerViewPlugi
     _dataOptionsHolder.getClusterDatasetAction().setSerializationName("ATACController:ClusterDataset");
     _computationOptionsHolder.getDimensionPickerAction().setSerializationName("ATACController:DimensionPicker");
 
-    _dataOptionsHolder.getPointDatasetAction().setToolTip("Point Dataset");
-    _dataOptionsHolder.getClusterDatasetAction().setToolTip("Cluster Dataset");
-    _computationOptionsHolder.getDimensionPickerAction().setToolTip("Dimension Picker");
+    _dataOptionsHolder.getPointDatasetAction().setIconByName("database");
+    qttooltipkit::set(_dataOptionsHolder.getPointDatasetAction(), tr("Point dataset"),
+        tr("Select the points whose signal values will be summarized."));
+    _dataOptionsHolder.getClusterDatasetAction().setIconByName("layer-group");
+    qttooltipkit::set(_dataOptionsHolder.getClusterDatasetAction(), tr("Cluster dataset"),
+        tr("Select cluster labels used to group the point values in the chart."));
+    _computationOptionsHolder.getDimensionPickerAction().setIconByName("sliders");
+    qttooltipkit::set(_computationOptionsHolder.getDimensionPickerAction(), tr("Point dimension"),
+        tr("Choose the numeric point dimension used to calculate the chart values."));
 
     _dataOptionsHolder.getPointDatasetAction().setFilterFunction([this](mv::Dataset<DatasetImpl> dataset) -> bool {
         return dataset->getDataType() == PointType;
@@ -59,6 +66,8 @@ SettingsAction::SettingsAction(ATACControllerViewPlugin& ATACControllerViewPlugi
 
     _chartOptionsHolder.getLegendFontsizeAction().setSerializationName("ATACController:ChartCustomization:Legend Font Size");
     _chartOptionsHolder.getLegendFontsizeAction().setToolTip("Legend Font Size");
+    qttooltipkit::set(_chartOptionsHolder.getLegendFontsizeAction(), tr("Legend font size"),
+        tr("Adjust the text size used for chart legend entries."));
     _chartOptionsHolder.getLegendFontsizeAction().setDefaultWidgetFlags(IntegralAction::Slider);
     _chartOptionsHolder.getLegendFontsizeAction().setRange(6, 36);
     _chartOptionsHolder.getLegendFontsizeAction().setValue(12);
@@ -77,11 +86,15 @@ SettingsAction::SettingsAction(ATACControllerViewPlugin& ATACControllerViewPlugi
 
     _chartOptionsHolder.getRoundedBarsAction().setSerializationName("ATACController:ChartCustomization:Rounded Bars");
     _chartOptionsHolder.getRoundedBarsAction().setToolTip("Rounded Bars");
+    qttooltipkit::set(_chartOptionsHolder.getRoundedBarsAction(), tr("Rounded bars"),
+        tr("Use rounded corners on the chart bars."));
     _chartOptionsHolder.getRoundedBarsAction().setDefaultWidgetFlags(ToggleAction::CheckBox);
     _chartOptionsHolder.getRoundedBarsAction().setChecked(true);
 
     _chartOptionsHolder.getStackdirectionAction().setSerializationName("ATACController:ChartCustomization:Stack Direction");
     _chartOptionsHolder.getStackdirectionAction().setToolTip("Stack Direction");
+    qttooltipkit::set(_chartOptionsHolder.getStackdirectionAction(), tr("Stack direction"),
+        tr("Choose whether categories are stacked vertically or horizontally."));
     _chartOptionsHolder.getStackdirectionAction().setDefaultWidgetFlags(OptionAction::ComboBox);
     _chartOptionsHolder.getStackdirectionAction().setOptions({ "vertical","horizontal" });
     _chartOptionsHolder.getStackdirectionAction().setCurrentText("vertical");
@@ -94,6 +107,8 @@ SettingsAction::SettingsAction(ATACControllerViewPlugin& ATACControllerViewPlugi
 
     _chartOptionsHolder.getBarWidthAction().setSerializationName("ATACController:ChartCustomization:Bar Width");
     _chartOptionsHolder.getBarWidthAction().setToolTip("Bar Width");
+    qttooltipkit::set(_chartOptionsHolder.getBarWidthAction(), tr("Bar width"),
+        tr("Set the width of each bar relative to the available chart space."));
     _chartOptionsHolder.getBarWidthAction().setDefaultWidgetFlags(IntegralAction::Slider);
     _chartOptionsHolder.getBarWidthAction().setRange(1, 100);
     _chartOptionsHolder.getBarWidthAction().setValue(40);
@@ -111,6 +126,8 @@ SettingsAction::SettingsAction(ATACControllerViewPlugin& ATACControllerViewPlugi
 
     _chartOptionsHolder.getBarCornerRadiusAction().setSerializationName("ATACController:ChartCustomization:Bar Corner Radius");
     _chartOptionsHolder.getBarCornerRadiusAction().setToolTip("Bar Corner Radius");
+    qttooltipkit::set(_chartOptionsHolder.getBarCornerRadiusAction(), tr("Bar corner radius"),
+        tr("Adjust how rounded the corners of each bar appear."));
     _chartOptionsHolder.getBarCornerRadiusAction().setDefaultWidgetFlags(IntegralAction::Slider);
     _chartOptionsHolder.getBarCornerRadiusAction().setRange(0, 20);
     _chartOptionsHolder.getBarCornerRadiusAction().setValue(5);
@@ -124,22 +141,30 @@ SettingsAction::SettingsAction(ATACControllerViewPlugin& ATACControllerViewPlugi
 
     _chartOptionsHolder.getShowValuesOnSegmentsAction().setSerializationName("ATACController:ChartCustomization:Show Values On Segments");
     _chartOptionsHolder.getShowValuesOnSegmentsAction().setToolTip("Show Values On Segments");
+    qttooltipkit::set(_chartOptionsHolder.getShowValuesOnSegmentsAction(), tr("Show values"),
+        tr("Display the values on the bar segments."));
     _chartOptionsHolder.getShowValuesOnSegmentsAction().setDefaultWidgetFlags(ToggleAction::CheckBox);
     _chartOptionsHolder.getShowValuesOnSegmentsAction().setChecked(true);
 
     _chartOptionsHolder.getShowAxesAction().setSerializationName("ATACController:ChartCustomization:Show Axes");
     _chartOptionsHolder.getShowAxesAction().setToolTip("Show Axes");
+    qttooltipkit::set(_chartOptionsHolder.getShowAxesAction(), tr("Show axes"),
+        tr("Show or hide the chart axes and their labels."));
     _chartOptionsHolder.getShowAxesAction().setDefaultWidgetFlags(ToggleAction::CheckBox);
     _chartOptionsHolder.getShowAxesAction().setChecked(true);
 
     _chartOptionsHolder.getAxesFontsizeAction().setSerializationName("ATACController:ChartCustomization:Axes Font Size");
     _chartOptionsHolder.getAxesFontsizeAction().setToolTip("Axes Font Size");
+    qttooltipkit::set(_chartOptionsHolder.getAxesFontsizeAction(), tr("Axes font size"),
+        tr("Adjust the text size used for axis labels and tick values."));
     _chartOptionsHolder.getAxesFontsizeAction().setDefaultWidgetFlags(IntegralAction::Slider);
     _chartOptionsHolder.getAxesFontsizeAction().setRange(6, 36);
     _chartOptionsHolder.getAxesFontsizeAction().setValue(12);
 
     _chartOptionsHolder.getShowGridAction().setSerializationName("ATACController:ChartCustomization:Show Grid");
     _chartOptionsHolder.getShowGridAction().setToolTip("Show Grid");
+    qttooltipkit::set(_chartOptionsHolder.getShowGridAction(), tr("Show grid"),
+        tr("Show or hide chart grid lines."));
     _chartOptionsHolder.getShowGridAction().setDefaultWidgetFlags(ToggleAction::CheckBox);
     _chartOptionsHolder.getShowGridAction().setChecked(true);
 
@@ -156,6 +181,8 @@ SettingsAction::SettingsAction(ATACControllerViewPlugin& ATACControllerViewPlugi
 
     _chartOptionsHolder.getHighlightColorAction().setSerializationName("ATACController:ChartCustomization:Highlight Color");
     _chartOptionsHolder.getHighlightColorAction().setToolTip("Highlight Color");
+    qttooltipkit::set(_chartOptionsHolder.getHighlightColorAction(), tr("Highlight color"),
+        tr("Choose the color used to highlight selected chart elements."));
     _chartOptionsHolder.getHighlightColorAction().setDefaultWidgetFlags(ColorAction::Basic);
     _chartOptionsHolder.getHighlightColorAction().setColor(Qt::blue);
 
