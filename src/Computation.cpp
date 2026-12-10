@@ -1,4 +1,5 @@
 #include "Computation.h"
+#include "StreamedPointData.h"
 
 
 #include <iostream>
@@ -332,9 +333,9 @@ void Computation::prepareChartData()
     std::vector<float> inputVector;
 
     if (_points->getNumDimensions() == 1)
-        _points->extractDataForDimension(inputVector, 0);// only intended for ATAC-seq scalars and RNA mapped data
+        plugin_point_streaming::copyColumn(_points, inputVector, 0);// only intended for ATAC-seq scalars and RNA mapped data
     else if (_points->getNumDimensions() > 1 && _settingsAction.getComputationOptionsHolder().getDimensionPickerAction().getCurrentDimensionIndex() >= 0)
-        _points->extractDataForDimension(inputVector, _settingsAction.getComputationOptionsHolder().getDimensionPickerAction().getCurrentDimensionIndex()); //populate Spatial data dimension
+        plugin_point_streaming::copyColumn(_points, inputVector, _settingsAction.getComputationOptionsHolder().getDimensionPickerAction().getCurrentDimensionIndex()); //populate Spatial data dimension
     else
     {
         qDebug() << "No valid dimension selected.";

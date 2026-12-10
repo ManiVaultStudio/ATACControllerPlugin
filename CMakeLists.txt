@@ -42,6 +42,7 @@ set(PLUGIN_SOURCES
     src/SettingsAction.cpp
 	src/Computation.h
     src/Computation.cpp
+	src/StreamedPointData.h
 	src/StackedBarChartWidget.h
 	src/StackedBarChartWidget.cpp
     PluginInfo.json
