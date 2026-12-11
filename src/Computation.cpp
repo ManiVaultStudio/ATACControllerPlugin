@@ -152,15 +152,7 @@ Computation::Computation(ATACControllerViewPlugin& ATACControllerViewPlugin, Set
 
         });
 
-    /*  connect(&_settingsAction.getChartOptionsHolder().getBarSpacingAction(), &IntegralAction::valueChanged, this, [this]() {
-          auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
-          if (!chartWidget)
-              return;
 
-          int spacing = _settingsAction.getChartOptionsHolder().getBarSpacingAction().getValue();
-          chartWidget->setBarSpacing(spacing);
-
-          });*/
 
     connect(&_settingsAction.getChartOptionsHolder().getBarWidthAction(), &IntegralAction::valueChanged, this, [this]() {
         auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
@@ -172,24 +164,7 @@ Computation::Computation(ATACControllerViewPlugin& ATACControllerViewPlugin, Set
 
         });
 
-    /* connect(&_settingsAction.getChartOptionsHolder().getBarBorderColorAction(), &ColorAction::colorChanged, this, [this]() {
-         auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
-         if (!chartWidget)
-             return;
 
-         QColor color = _settingsAction.getChartOptionsHolder().getBarBorderColorAction().getColor();
-         chartWidget->setBarBorderColor(color);
-
-         });
-     connect(&_settingsAction.getChartOptionsHolder().getBarBorderThicknessAction(), &IntegralAction::valueChanged, this, [this]() {
-         auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
-         if (!chartWidget)
-             return;
-
-         int thickness = _settingsAction.getChartOptionsHolder().getBarBorderThicknessAction().getValue();
-         chartWidget->setBarBorderThickness(thickness);
-
-         });*/
 
     connect(&_settingsAction.getChartOptionsHolder().getBarCornerRadiusAction(), &IntegralAction::valueChanged, this, [this]() {
         auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
@@ -201,15 +176,7 @@ Computation::Computation(ATACControllerViewPlugin& ATACControllerViewPlugin, Set
 
         });
 
-    /* connect(&_settingsAction.getChartOptionsHolder().getBarOpacityAction(), &DecimalAction::valueChanged, this, [this]() {
-         auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
-         if (!chartWidget)
-             return;
 
-         float opacity = _settingsAction.getChartOptionsHolder().getBarOpacityAction().getValue();
-         chartWidget->setBarOpacity(opacity);
-
-         });*/
 
     connect(&_settingsAction.getChartOptionsHolder().getShowValuesOnSegmentsAction(), &ToggleAction::toggled, this, [this]() {
         auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
@@ -247,14 +214,7 @@ Computation::Computation(ATACControllerViewPlugin& ATACControllerViewPlugin, Set
 
         });
 
-    /*connect(&_settingsAction.getChartOptionsHolder().getGridColorAction(), &ColorAction::colorChanged, this, [this]() {
-        auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
-        if (!chartWidget)
-            return;
 
-        QColor color = _settingsAction.getChartOptionsHolder().getGridColorAction().getColor();
-        chartWidget->setGridColor(color);
-        });*/
 
     //connect(&_settingsAction.getChartOptionsHolder().getSortingAction(), &OptionAction::currentIndexChanged, this, [this]() {
 
@@ -262,14 +222,7 @@ Computation::Computation(ATACControllerViewPlugin& ATACControllerViewPlugin, Set
 
 
 
-    /*connect(&_settingsAction.getChartOptionsHolder().getAnimationDurationAction(), &IntegralAction::valueChanged, this, [this]() {
-        auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
-        if (!chartWidget)
-            return;
 
-        int duration = _settingsAction.getChartOptionsHolder().getAnimationDurationAction().getValue();
-        chartWidget->setAnimationDuration(duration);
-        });*/
 
     connect(&_settingsAction.getChartOptionsHolder().getHighlightColorAction(), &ColorAction::colorChanged, this, [this]() {
         auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
