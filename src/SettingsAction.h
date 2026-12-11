@@ -52,31 +52,23 @@ public:
     public:
         ChartOptionsHolder(SettingsAction& settingsAction);
 
-        //const TriggerAction& getClearChartDataAction() const { return _clearChartDataAction; }
         //TriggerAction& getClearChartDataAction() { return _clearChartDataAction; }
-        //const ToggleAction& getShowLegendAction() const { return _showLegendAction; }
         //ToggleAction& getShowLegendAction() { return _showLegendAction; }
-        //const OptionAction& getLegendPositionAction() const { return _legendPositionAction; }
         //OptionAction& getLegendPositionAction() { return _legendPositionAction; }
         const IntegralAction& getLegendFontsizeAction() const { return _legendFontsizeAction; }
         IntegralAction& getLegendFontsizeAction() { return _legendFontsizeAction; }
-        //const OptionAction& getLegendStyleAction() const { return _legendStyleAction; }
         //OptionAction& getLegendStyleAction() { return _legendStyleAction; }
         const ToggleAction& getRoundedBarsAction() const { return _roundedBarsAction; }
         ToggleAction& getRoundedBarsAction() { return _roundedBarsAction; }
         const OptionAction& getStackdirectionAction() const { return _stackdirectionAction; }
         OptionAction& getStackdirectionAction() { return _stackdirectionAction; }
-        //const IntegralAction& getBarSpacingAction() const { return _barSpacingAction; }
         //IntegralAction& getBarSpacingAction() { return _barSpacingAction; }
         const IntegralAction& getBarWidthAction() const { return _barWidthAction; }
         IntegralAction& getBarWidthAction() { return _barWidthAction; }
-        //const ColorAction& getBarBorderColorAction() const { return _barBorderColorAction; }
         //ColorAction& getBarBorderColorAction() { return _barBorderColorAction; }
-        //const IntegralAction& getBarBorderThicknessAction() const { return _barBorderThicknessAction; }
         //IntegralAction& getBarBorderThicknessAction() { return _barBorderThicknessAction; }
         const IntegralAction& getBarCornerRadiusAction() const { return _barCornerRadiusAction; }
         IntegralAction& getBarCornerRadiusAction() { return _barCornerRadiusAction; }
-        //const DecimalAction& getBarOpacityAction() const { return _barOpacityAction; }
         //DecimalAction& getBarOpacityAction() { return _barOpacityAction; }
         const ToggleAction& getShowValuesOnSegmentsAction() const { return _showValuesOnSegmentsAction; }
         ToggleAction& getShowValuesOnSegmentsAction() { return _showValuesOnSegmentsAction; }
@@ -86,9 +78,7 @@ public:
         IntegralAction& getAxesFontsizeAction() { return _axesFontsizeAction; }
         const ToggleAction& getShowGridAction() const { return _showGridAction; }
         ToggleAction& getShowGridAction() { return _showGridAction; }
-        //const ColorAction& getGridColorAction() const { return _gridColorAction; }
         //ColorAction& getGridColorAction() { return _gridColorAction; }
-        //const IntegralAction& getAnimationDurationAction() const { return _animationDurationAction; }
         //IntegralAction& getAnimationDurationAction() { return _animationDurationAction; }
         const ColorAction& getHighlightColorAction() const { return _highlightColorAction; }
         ColorAction& getHighlightColorAction() { return _highlightColorAction; }
@@ -110,13 +100,13 @@ public:
         //ColorAction      _gridColorAction;
         //IntegralAction   _animationDurationAction;
 
-        IntegralAction   _legendFontsizeAction;       
+        IntegralAction   _legendFontsizeAction;
         ToggleAction     _roundedBarsAction;
         IntegralAction   _barWidthAction;
         IntegralAction   _barCornerRadiusAction;
-        OptionAction     _stackdirectionAction;      
+        OptionAction     _stackdirectionAction;
         ToggleAction     _showValuesOnSegmentsAction;
-        ToggleAction     _showAxesAction;      
+        ToggleAction     _showAxesAction;
         IntegralAction   _axesFontsizeAction;
         ToggleAction     _showGridAction;
         ColorAction      _highlightColorAction;

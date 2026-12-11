@@ -6,7 +6,7 @@
 #include <set>
 #include "ATACControllerViewPlugin.h"
 #include "SettingsAction.h"
-#include<string>  
+#include<string>
 #include <QFileDialog>
 #include <QPageLayout>
 #include <QWebEngineView>
@@ -32,7 +32,7 @@
 #include <QFuture>
 #include <QFutureWatcher>
 #include <QVector>
-#include <random> 
+#include <random>
 
 #include <chrono>
 using namespace mv;
@@ -44,7 +44,7 @@ Computation::Computation(ATACControllerViewPlugin& ATACControllerViewPlugin, Set
     _viewerPlugin(ATACControllerViewPlugin),
     _settingsAction(SettingsAction)
 {
-    if (mv::projects().isOpeningProject()) 
+    if (mv::projects().isOpeningProject())
     {
             _loadingProjectFlag = true;
             connect(&mv::projects(), &AbstractProjectManager::projectOpened, this, [this]() {
@@ -54,29 +54,22 @@ Computation::Computation(ATACControllerViewPlugin& ATACControllerViewPlugin, Set
     }
 
     connect(&_points, &Dataset<Points>::dataChanged, this, [this]() {
-        //qDebug() << "_points dataChanged";
-        //qDebug() << "_points dataChanged _points gui name" << _points->getGuiName();
         prepareChartData();
         });
 
     connect(&_clusters, &Dataset<Clusters>::dataChanged, this, [this]() {
-        //qDebug() << "_clusters dataChanged";
         prepareChartData();
         });
 
     connect(&_points, &Dataset<Points>::changed, this, [this]() {
-        //qDebug() << "_points changed";
-        //qDebug() << "_points changed _points gui name" << _points->getGuiName();
         prepareChartData();
         });
 
     connect(&_clusters, &Dataset<Clusters>::changed, this, [this]() {
-        //qDebug() << "_clusters dataChanged";
         prepareChartData();
         });
 
     connect(&_points, &Dataset<Points>::dataDimensionsChanged, this, [this]() {
-        //qDebug() << "_points dataDimensionsChanged";
         if (_settingsAction.getDataOptionsHolder().getPointDatasetAction().getCurrentDataset().isValid())
         {
             _dimensionBlockerFlag = true;
@@ -91,46 +84,34 @@ Computation::Computation(ATACControllerViewPlugin& ATACControllerViewPlugin, Set
 
 
     connect(&_settingsAction.getDataOptionsHolder().getPointDatasetAction(), &DatasetPickerAction::currentIndexChanged, this, [this]() {
-        //qDebug() << "getPointDatasetAction() currentIndexChanged";
 
         if (_settingsAction.getDataOptionsHolder().getPointDatasetAction().getCurrentDataset().isValid())
         {
-            //qDebug() << "getPointDatasetAction() currentIndexChanged 2" << _points->getGuiName();
             _dimensionBlockerFlag = true;
             _settingsAction.getComputationOptionsHolder().getDimensionPickerAction().setPointsDataset(_settingsAction.getDataOptionsHolder().getPointDatasetAction().getCurrentDataset());
-           // qDebug() << "getPointDatasetAction() currentIndexChanged 3" << _points->getGuiName();
             _dimensionBlockerFlag = false;
-            //qDebug() << "_points set";
             _points = _settingsAction.getDataOptionsHolder().getPointDatasetAction().getCurrentDataset();
-            //qDebug() << "getPointDatasetAction() currentIndexChanged 4 " << _points->getGuiName();
         }
         else
         {
-            //qDebug() << "getPointDatasetAction() currentIndexChanged 5" << _points->getGuiName();
             _settingsAction.getComputationOptionsHolder().getDimensionPickerAction().setPointsDataset(Dataset<Points>());
             _points = Dataset<Points>();
-            //qDebug() << "getPointDatasetAction() currentIndexChanged 6";
         }
         });
 
     connect(&_settingsAction.getDataOptionsHolder().getClusterDatasetAction(), &DatasetPickerAction::currentIndexChanged, this, [this]() {
-        //qDebug() << "getClusterDatasetAction() currentIndexChanged";
 
         if (_settingsAction.getDataOptionsHolder().getClusterDatasetAction().getCurrentDataset().isValid())
         {
-            //qDebug() << "getClusterDatasetAction() currentIndexChanged 2" << _clusters->getGuiName();
             _clusters = _settingsAction.getDataOptionsHolder().getClusterDatasetAction().getCurrentDataset();
-            //qDebug() << "getClusterDatasetAction() currentIndexChanged 3" << _clusters->getGuiName();
         }
         else
         {
             _clusters = Dataset<Clusters>();
-            //qDebug() << "getClusterDatasetAction() currentIndexChanged 4";
         }
         });
 
     connect(&_settingsAction.getComputationOptionsHolder().getDimensionPickerAction(), &DimensionPickerAction::currentDimensionIndexChanged, this, [this]() {
-        //qDebug() << "getDimensionPickerAction() currentDimensionIndexChanged";
         if (!_dimensionBlockerFlag)
             prepareChartData();
         });
@@ -276,22 +257,10 @@ Computation::Computation(ATACControllerViewPlugin& ATACControllerViewPlugin, Set
         });*/
 
     //connect(&_settingsAction.getChartOptionsHolder().getSortingAction(), &OptionAction::currentIndexChanged, this, [this]() {
-    //    auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
-    //    if (!chartWidget)
-    //        return;
 
     //    QString sort = _settingsAction.getChartOptionsHolder().getSortingAction().getCurrentText();
 
-    //    if (sort == "total")
-    //    {
-    //        chartWidget->sortBars(StackedBarChartWidget::SortByTotal);
-    //    }
-    //    else if (sort == "label")
-    //    {
-    //        chartWidget->sortBars(StackedBarChartWidget::SortByLabel); // TODO: implement
-    //    }
 
-    //    });
 
     /*connect(&_settingsAction.getChartOptionsHolder().getAnimationDurationAction(), &IntegralAction::valueChanged, this, [this]() {
         auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
@@ -310,12 +279,7 @@ Computation::Computation(ATACControllerViewPlugin& ATACControllerViewPlugin, Set
         chartWidget->setHighlightColor(color);
         });
 
-    //auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
-    //if (chartWidget)
-    //{
     //    //chartWidget->setAxisFont(QFont("Arial", 10));
-    //    chartWidget->setHighlightColors(QVector<QColor>{}); // TODO: check if this is needed
-    //}
 }
 
 void Computation::prepareChartData()
@@ -361,7 +325,6 @@ void Computation::prepareChartData()
     QVector<QColor> barColors;
 
     std::tie(segmentLabels, barData, barColors) = computeMetadataCounts(metadata, indices, numPoints);
-    //qDebug() << "proportion computed for " << _points->getGuiName() << _clusters->getGuiName();
 
     auto* chartWidget = _viewerPlugin.getStackedBarChartWidget();
     if (!chartWidget)

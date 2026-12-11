@@ -49,27 +49,6 @@ void ATACControllerViewPlugin::init()
             this->_computation.clickTriggered(segmentName);
         });
 
-    //_stackedBarChartWidget->setShowLegend(true);
-    //_stackedBarChartWidget->setLegendPosition(StackedBarChartWidget::LegendRight); // or LegendLeft, LegendTop, LegendBottom
-    //_stackedBarChartWidget->setLegendFont(QFont("Arial", 10));
-    //_stackedBarChartWidget->setLegendStyle(Qt::SolidPattern); // or other Qt::BrushStyle
-    //_stackedBarChartWidget->setUseRoundedBars(true);
-    //_stackedBarChartWidget->setStackingDirection(StackedBarChartWidget::Vertical); // or Horizontal
-    //_stackedBarChartWidget->setBarSpacing(10);
-    //_stackedBarChartWidget->setBarWidth(50);
-    //_stackedBarChartWidget->setBarBorderColor(Qt::black);
-    //_stackedBarChartWidget->setBarBorderThickness(2);
-    //_stackedBarChartWidget->setBarCornerRadius(5);
-    //_stackedBarChartWidget->setBarOpacity(0.8);
-    //_stackedBarChartWidget->setShowValuesOnSegments(true);
-    //_stackedBarChartWidget->setShowAxes(true);
-    //_stackedBarChartWidget->setAxisFont(QFont("Arial", 10));
-    //_stackedBarChartWidget->setShowGrid(true);
-    //_stackedBarChartWidget->setGridColor(Qt::lightGray);
-    //_stackedBarChartWidget->setHighlightColor(Qt::yellow);
-    //_stackedBarChartWidget->setHighlightColors(QVector<QColor>{Qt::blue });
-    //_stackedBarChartWidget->setAnimationDuration(400);
-    //_stackedBarChartWidget->sortBars(StackedBarChartWidget::SortByTotal); // or SortByLabel
 }
 
 // =============================================================================
@@ -92,7 +71,7 @@ QVariantMap ATACControllerViewPlugin::toVariantMap() const
 }
 
 // =============================================================================
-// Plugin Factory 
+// Plugin Factory
 // =============================================================================
 
 ATACControllerViewPluginFactory::ATACControllerViewPluginFactory()
@@ -128,21 +107,5 @@ mv::DataTypes ATACControllerViewPluginFactory::supportedDataTypes() const
 mv::gui::PluginTriggerActions ATACControllerViewPluginFactory::getPluginTriggerActions(const mv::Datasets& datasets) const
 {
     PluginTriggerActions pluginTriggerActions;
-/*
-    const auto getPluginInstance = [this]() -> ATACControllerViewPlugin* {
-        return dynamic_cast<ATACControllerViewPlugin*>(plugins().requestViewPlugin(getKind()));
-    };
-
-    const auto numberOfDatasets = datasets.count();
-
-    if (numberOfDatasets >= 1 && PluginFactory::areAllDatasetsOfTheSameType(datasets, PointType)) {
-        auto pluginTriggerAction = new PluginTriggerAction(const_cast<ATACControllerViewPluginFactory*>(this), this, "ATACController", "View ATACController data", icon(), [this, getPluginInstance, datasets](PluginTriggerAction& pluginTriggerAction) -> void {
-            for (auto dataset : datasets)
-                getPluginInstance();
-        });
-
-        pluginTriggerActions << pluginTriggerAction;
-    }
-    */
     return pluginTriggerActions;
 }
