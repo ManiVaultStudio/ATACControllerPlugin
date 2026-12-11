@@ -174,26 +174,16 @@ inline SettingsAction::DataOptionsHolder::DataOptionsHolder(SettingsAction& sett
 inline SettingsAction::ChartOptionsHolder::ChartOptionsHolder(SettingsAction& settingsAction) :
     VerticalGroupAction(&settingsAction, "Chart Options"),
     _settingsOptions(settingsAction),
-    //_clearChartDataAction(this, "Clear Chart Data"),
-    //_showLegendAction(this, "Show Legend"),
-    //_legendPositionAction(this, "Legend Position"),
     _legendFontsizeAction(this, "Legend Font Size"),
-    //_legendStyleAction(this, "Legend Style"),
     _roundedBarsAction(this, "Rounded Bars"),
     _stackdirectionAction(this, "Stack Direction"),
-    //_barSpacingAction(this, "Bar Spacing"),
     _barWidthAction(this, "Bar Width"),
-    //_barBorderColorAction(this, "Bar Border Color"),
-    //_barBorderThicknessAction(this, "Bar Border Thickness"),
     _barCornerRadiusAction(this, "Bar Corner Radius"),
-    //_barOpacityAction(this, "Bar Opacity"),
     _showValuesOnSegmentsAction(this, "Show Values On Segments"),
     _showAxesAction(this, "Show Axes"),
     _axesFontsizeAction(this, "Axes Font Size"),
     _showGridAction(this, "Show Grid"),
-    //_gridColorAction(this, "Grid Color"),
     _highlightColorAction(this, "Highlight Color")
-    //_animationDurationAction(this, "Animation Duration")
 {
     setText("Chart Options");
     setIcon(mv::util::StyledIcon("database"));

@@ -336,47 +336,6 @@ std::tuple<QStringList, QVector<QVector<float>>, QVector<QColor>> Computation::c
     return { labels, data, colors };
 }
 
-std::tuple<QStringList, QVector<QVector<float>>, QVector<QColor>> Computation::computeMetadataCounts(const QVector<Cluster>& metadata, const std::vector<int>& topPoints)
-{
-    // TODO: to remove, not used
-    // adapted from DualViewPlugin
-    QStringList labels;
-    QVector<QVector<float>> data(1);  // one bar, multiple segments
-    QVector<QColor> colors;
-
-    std::unordered_map<int, int> cellToClusterMap; // maps global cell index to cluster index
-    for (int clusterIndex = 0; clusterIndex < metadata.size(); ++clusterIndex) {
-        const auto& ptIndices = metadata[clusterIndex].getIndices();
-        for (int cellIndex : ptIndices) {
-            cellToClusterMap[cellIndex] = clusterIndex;
-        }
-    }
-
-    std::unordered_map<int, int> clusterCount; // maps cluster index to count
-    for (int i = 0; i < topPoints.size(); ++i) {
-        int index = topPoints[i];
-        if (cellToClusterMap.find(index) != cellToClusterMap.end()) {
-            int clusterIndex = cellToClusterMap[index];
-            clusterCount[clusterIndex]++;
-        }
-    }
-
-    std::vector<std::pair<int, int>> sortedClusterCount(clusterCount.begin(), clusterCount.end());
-    std::sort(sortedClusterCount.begin(), sortedClusterCount.end(), [](const auto& a, const auto& b) { return a.second < b.second; }); // sort in ascending order, because painting starts from the bottom
-
-    for (const auto& [clusterIndex, count] : sortedClusterCount)
-    {
-        QString clusterName = metadata[clusterIndex].getName();
-        labels << clusterName;
-        data[0].append(count);
-        QColor color = metadata[clusterIndex].getColor();
-        colors << color;
-    }
-
-    return { labels, data, colors };
-}
-
-
 void Computation::clickTriggered(QString segmentName)
 {
     _clusters->setSelectionNames({ segmentName });

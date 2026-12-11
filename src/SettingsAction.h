@@ -52,24 +52,16 @@ public:
     public:
         ChartOptionsHolder(SettingsAction& settingsAction);
 
-        //TriggerAction& getClearChartDataAction() { return _clearChartDataAction; }
-        //ToggleAction& getShowLegendAction() { return _showLegendAction; }
-        //OptionAction& getLegendPositionAction() { return _legendPositionAction; }
         const IntegralAction& getLegendFontsizeAction() const { return _legendFontsizeAction; }
         IntegralAction& getLegendFontsizeAction() { return _legendFontsizeAction; }
-        //OptionAction& getLegendStyleAction() { return _legendStyleAction; }
         const ToggleAction& getRoundedBarsAction() const { return _roundedBarsAction; }
         ToggleAction& getRoundedBarsAction() { return _roundedBarsAction; }
         const OptionAction& getStackdirectionAction() const { return _stackdirectionAction; }
         OptionAction& getStackdirectionAction() { return _stackdirectionAction; }
-        //IntegralAction& getBarSpacingAction() { return _barSpacingAction; }
         const IntegralAction& getBarWidthAction() const { return _barWidthAction; }
         IntegralAction& getBarWidthAction() { return _barWidthAction; }
-        //ColorAction& getBarBorderColorAction() { return _barBorderColorAction; }
-        //IntegralAction& getBarBorderThicknessAction() { return _barBorderThicknessAction; }
         const IntegralAction& getBarCornerRadiusAction() const { return _barCornerRadiusAction; }
         IntegralAction& getBarCornerRadiusAction() { return _barCornerRadiusAction; }
-        //DecimalAction& getBarOpacityAction() { return _barOpacityAction; }
         const ToggleAction& getShowValuesOnSegmentsAction() const { return _showValuesOnSegmentsAction; }
         ToggleAction& getShowValuesOnSegmentsAction() { return _showValuesOnSegmentsAction; }
         const ToggleAction& getShowAxesAction() const { return _showAxesAction; }
@@ -78,8 +70,6 @@ public:
         IntegralAction& getAxesFontsizeAction() { return _axesFontsizeAction; }
         const ToggleAction& getShowGridAction() const { return _showGridAction; }
         ToggleAction& getShowGridAction() { return _showGridAction; }
-        //ColorAction& getGridColorAction() { return _gridColorAction; }
-        //IntegralAction& getAnimationDurationAction() { return _animationDurationAction; }
         const ColorAction& getHighlightColorAction() const { return _highlightColorAction; }
         ColorAction& getHighlightColorAction() { return _highlightColorAction; }
 
@@ -87,18 +77,6 @@ public:
 
     protected:
         SettingsAction& _settingsOptions;
-
-        // temporarily disabled
-        //TriggerAction    _clearChartDataAction;
-        //ToggleAction     _showLegendAction;
-        //OptionAction     _legendPositionAction;
-        //OptionAction     _legendStyleAction;
-        //IntegralAction   _barSpacingAction;
-        //ColorAction      _barBorderColorAction;
-        //IntegralAction   _barBorderThicknessAction;
-        //DecimalAction    _barOpacityAction;
-        //ColorAction      _gridColorAction;
-        //IntegralAction   _animationDurationAction;
 
         IntegralAction   _legendFontsizeAction;
         ToggleAction     _roundedBarsAction;
