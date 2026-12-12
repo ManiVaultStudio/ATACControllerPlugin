@@ -2,7 +2,7 @@
 
 A ManiVault view for examining where high values of a selected point-data dimension occur across clusters. It is suitable for ATAC-derived scores and other scalar features, but the code operates on generic ManiVault `Points` and `Cluster` datasets.
 
-## Analysis and interaction
+## How it works
 
 Choose a point dataset, a cluster dataset, and—when the point dataset has multiple dimensions—a dimension to inspect. The computation selects the highest-valued 1% of points (a fixed proportion in the implementation), counts how many selected points belong to each cluster, and shows those counts as colored segments in a stacked bar chart. Clicking a segment selects the corresponding cluster in ManiVault. For meaningful counts, the cluster indices must refer to the same point ordering as the selected point dataset.
 
@@ -28,17 +28,15 @@ cmake --build build --config Release
 
 ## Build and test
 
-This plugin is built from the source workspace with ManiVault Core and its declared Qt and data-plugin dependencies. Enable the workspace test option to build its GoogleTest suite and register it with CTest.
+This plugin is built from the source workspace with ManiVault Core and its declared Qt and data-plugin dependencies. Enable `MV_BUILD_TESTING` to register the point-data streaming API lint check with CTest.
 
 ```powershell
 cmake -S source -B build -DMV_BUILD_TESTING=ON
 cmake --build build --config Release --target ATACControllerViewPlugin
-ctest --test-dir build -R ATACControllerViewPluginStreamingApiGTest --output-on-failure
+ctest --test-dir build -R ATACControllerViewPluginStreamingApiLint --output-on-failure
 ```
 
-The streaming API contract test checks row-major view layout, row stride, and payload lifetime.
-
-Run `cmake --build build --target lint_streaming_api` to check that requested plugin sources do not use legacy random-access point reads. The workspace `.clang-format` file defines the C++ formatting policy.
+The lint check rejects deprecated random-access point-data extraction calls in the plugin's C++ source. The workspace `.clang-format` file defines the C++ formatting policy.
 
 ## License
 
