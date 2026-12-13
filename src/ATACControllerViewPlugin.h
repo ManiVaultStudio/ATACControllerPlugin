@@ -1,6 +1,7 @@
 #pragma once
 
 #include <ViewPlugin.h>
+#include <PluginFactory.h>
 #include "StackedBarChartWidget.h"
 #include <Dataset.h>
 #include <widgets/DropWidget.h>
