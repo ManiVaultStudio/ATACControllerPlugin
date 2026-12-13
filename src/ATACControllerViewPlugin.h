@@ -69,10 +69,10 @@ protected:
  *
  * Note: Factory does not need to be altered (merely responsible for generating new plugins when requested)
  */
-class ATACControllerViewPluginFactory : public ViewPluginFactory
+class ATACControllerViewPluginFactory : public mv::plugin::ViewPluginFactory
 {
-    Q_INTERFACES(mv::plugin::ViewPluginFactory mv::plugin::PluginFactory)
     Q_OBJECT
+    Q_INTERFACES(mv::plugin::ViewPluginFactory mv::plugin::PluginFactory)
     Q_PLUGIN_METADATA(IID   "studio.manivault.ATACControllerViewPlugin"
                       FILE  "PluginInfo.json")
 
