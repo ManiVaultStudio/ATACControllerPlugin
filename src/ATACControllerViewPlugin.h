@@ -1,7 +1,6 @@
 #pragma once
 
 #include <ViewPlugin.h>
-#include <PluginFactory.h>
 #include "StackedBarChartWidget.h"
 #include <Dataset.h>
 #include <widgets/DropWidget.h>
@@ -72,7 +71,7 @@ protected:
  */
 class ATACControllerViewPluginFactory : public mv::plugin::ViewPluginFactory
 {
-    Q_INTERFACES(mv::plugin::ViewPluginFactory mv::plugin::PluginFactory)
+    Q_INTERFACES(mv::plugin::ViewPluginFactory)
     Q_OBJECT
     Q_PLUGIN_METADATA(IID   "studio.manivault.ATACControllerViewPlugin"
                       FILE  "PluginInfo.json")
