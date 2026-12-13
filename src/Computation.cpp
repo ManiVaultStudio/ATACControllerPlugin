@@ -1,5 +1,5 @@
 #include "Computation.h"
-#include "StreamedPointData.h"
+#include <ManiVaultStudio/StreamedPointData.h>
 
 
 #include <iostream>
@@ -250,9 +250,9 @@ void Computation::prepareChartData()
     std::vector<float> inputVector;
 
     if (_points->getNumDimensions() == 1)
-        plugin_point_streaming::copyColumn(_points, inputVector, 0);// only intended for ATAC-seq scalars and RNA mapped data
+        mv::streamed_point_data::copyColumn(_points, inputVector, 0);// only intended for ATAC-seq scalars and RNA mapped data
     else if (_points->getNumDimensions() > 1 && _settingsAction.getComputationOptionsHolder().getDimensionPickerAction().getCurrentDimensionIndex() >= 0)
-        plugin_point_streaming::copyColumn(_points, inputVector, _settingsAction.getComputationOptionsHolder().getDimensionPickerAction().getCurrentDimensionIndex()); //populate Spatial data dimension
+        mv::streamed_point_data::copyColumn(_points, inputVector, _settingsAction.getComputationOptionsHolder().getDimensionPickerAction().getCurrentDimensionIndex()); //populate Spatial data dimension
     else
     {
         qDebug() << "No valid dimension selected.";
